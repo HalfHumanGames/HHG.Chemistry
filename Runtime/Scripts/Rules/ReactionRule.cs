@@ -13,9 +13,9 @@ namespace HHG.Chemistry.Runtime
         public IReadOnlyList<IReactionEffect> Effects => effects;
 
         [SerializeField] private bool bidirectional = true;
-        [SerializeReference, SubclassSelector] private List<IReactionCriteria> initiatorCriteria = new List<IReactionCriteria>();
-        [SerializeReference, SubclassSelector] private List<IReactionCriteria> receiverCriteria = new List<IReactionCriteria>();
-        [SerializeReference, SubclassSelector] private List<IReactionEffect> effects = new List<IReactionEffect>();
+        [SerializeReference, ReferencePicker] private List<IReactionCriteria> initiatorCriteria = new List<IReactionCriteria>();
+        [SerializeReference, ReferencePicker] private List<IReactionCriteria> receiverCriteria = new List<IReactionCriteria>();
+        [SerializeReference, ReferencePicker] private List<IReactionEffect> effects = new List<IReactionEffect>();
 
         public bool Matches(ChemicalProfile initiator, ChemicalProfile receiver) =>
             initiatorCriteria.All(c => c.Evaluate(initiator)) &&
